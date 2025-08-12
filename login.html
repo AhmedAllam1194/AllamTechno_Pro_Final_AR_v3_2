@@ -1,0 +1,26 @@
+
+<!doctype html><html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>AllamTechno — تسجيل الدخول</title>
+<link rel="stylesheet" href="assets/style.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900;1000&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="login-wrap">
+  <div class="login-card">
+    <img src="assets/logo.png" alt="logo"/>
+    <div class="title">AllamTechno</div>
+    <div class="by">نظام إدارة شركات التوصيل — <b>برمجة: المهندس احمد علام</b></div>
+    <div class="row">
+      <input id="user" placeholder="اسم المستخدم" value="Ahmedallam"/>
+      <input id="pass" type="password" placeholder="كلمة المرور" value="5781829"/>
+      <button class="btn pri" onclick="handleLogin()">دخول</button>
+    </div>
+    <div class="foot">جميع الحقوق محفوظة</div>
+  </div>
+</div>
+<script src="assets/app.js"></script>
+<script>document.addEventListener('keydown',e=>{if(e.key==='Enter')handleLogin();});</script>
+</body></html>

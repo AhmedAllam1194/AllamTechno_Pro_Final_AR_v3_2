@@ -1,0 +1,182 @@
+
+<!doctype html><html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>AllamTechno — الرئيسية</title>
+<link rel="stylesheet" href="assets/style.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900;1000&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body onload="AT.maybeSplash(); AT.fillKPIs(); AT.bindSidebar(); AT.bindBell(); AT.paintUser();">
+<div class="splash hide">
+  <div class="box">
+    <img src="assets/logo.png" alt="logo"/>
+    <div class="big">أهلاً بك في <b>AllamTechno</b></div>
+    <div class="small">سوف يتم الدخول الآن…</div>
+  </div>
+</div>
+
+<div class="app">
+  <aside class="sidebar">
+     <div class="brand">
+        <img src="assets/logo.png" alt="logo"/>
+        <div class="name">AllamTechno</div>
+        <div class="sub">نظام إدارة شركة توصيل</div>
+     </div>
+     <div class="menu">
+        <div class="item active">الرئيسية</div>
+
+        <div class="item">إدارة الطلبات</div>
+        <div class="sub">
+          <a href="#orders">قائمة الطلبات</a>
+          <a href="#assign">إسناد الطلبات</a>
+        </div>
+
+        <div class="item">السائقون</div>
+        <div class="sub">
+          <a href="#drivers">إدارة السائقين</a>
+          <a href="#shifts">جداول الشيفتات</a>
+          <a href="#performance">تتبّع الأداء</a>
+        </div>
+
+        <div class="item">المركبات والصيانة</div>
+        <div class="sub">
+          <a href="#vehicles">المركبات</a>
+          <a href="#service">الصيانة العامة</a>
+          <a href="#fuel">الوقود وتغيير الزيت</a>
+        </div>
+
+        <div class="item">الشركات المتعاقدة</div>
+        <div class="sub">
+          <a href="#companies">الشركات</a>
+          <a href="#contracts">العقود</a>
+        </div>
+
+        <div class="item">المحاسبة</div>
+        <div class="sub">
+          <a href="#acc">حركة الحسابات</a>
+          <a href="#payroll">مسيرات الرواتب</a>
+        </div>
+
+        <div class="item">التقارير</div>
+        <div class="sub">
+          <a href="#rep-daily">تقرير اليوم</a>
+          <a href="#rep-range">تقرير من/إلى</a>
+        </div>
+
+        <div class="item" data-section="dev">إعدادات المطوّر</div>
+        <div class="sub" data-section="dev">
+          <a href="#dev">إعدادات عامة</a>
+        </div>
+     </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div id="welcome" class="badge">مرحبًا</div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <div id="role" class="badge"></div>
+        <div class="bell badge">🔔
+          <div class="drop">
+             <div class="badge">تنبيه: تم إسناد طلب #1002 إلى سالم.</div>
+             <div class="badge" style="margin-top:6px">تنبيه: فاتورة صيانة مستحقة غداً.</div>
+          </div>
+        </div>
+        <a class="btn" href="login.html">تسجيل خروج</a>
+      </div>
+    </div>
+
+    <!-- KPIs -->
+    <div class="kpis">
+      <div id="k_best" class="kpi"><div class="ic">★</div><div class="t">أفضل سائق / نقاط</div><div class="v">—</div></div>
+      <div class="kpi"><div class="ic">⏱</div><div class="t">أرباح اليوم (دك)</div><div class="v">6.60</div></div>
+      <div id="k_pen" class="kpi"><div class="ic">⦿</div><div class="t">معلق</div><div class="v">—</div></div>
+      <div id="k_run" class="kpi"><div class="ic">▲</div><div class="t">قيد التنفيذ</div><div class="v">—</div></div>
+      <div id="k_done" class="kpi"><div class="ic">✔</div><div class="t">تم التسليم</div><div class="v">—</div></div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="hd">مخطط الحالة (مصغّر)</div>
+        <div class="bd">
+          <div style="height:240px;display:grid;grid-template-columns:repeat(4,1fr);align-items:end;gap:14px">
+            <div style="background:linear-gradient(180deg,var(--brandA),var(--brandB));height:120px;border-radius:10px"></div>
+            <div style="background:linear-gradient(180deg,var(--brandA),var(--brandB));height:200px;border-radius:10px"></div>
+            <div style="background:linear-gradient(180deg,var(--brandA),var(--brandB));height:140px;border-radius:10px"></div>
+            <div style="background:linear-gradient(180deg,var(--brandA),var(--brandB));height:90px;border-radius:10px"></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="hd">الخريطة المعاصرة</div>
+        <div class="bd"><div id="map" style="height:240px;border-radius:10px"></div></div>
+      </div>
+    </div>
+
+    <!-- Orders section (example table with tools) -->
+    <div id="orders" class="card" style="margin-top:12px">
+      <div class="hd">قائمة الطلبات</div>
+      <div class="bd">
+        <div class="tbl-tools">
+          <input class="tool-search" type="text" placeholder="بحث سريع"/>
+          <button class="btn tool-export">تصدير CSV</button>
+          <button class="btn" onclick="save('at_data', sample); alert('إعادة تعبئة بيانات تجريبية'); location.reload()">إعادة تعبئة الداتا</button>
+          <button class="btn" onclick="save('at_data', load('at_data')); alert('تم الحفظ بنجاح')">حفظ البيانات</button>
+        </div>
+        <table>
+          <thead><tr>
+            <th class="sortable">#</th>
+            <th class="sortable">الشركة</th>
+            <th class="sortable">العميل</th>
+            <th class="sortable">الحالة</th>
+            <th class="sortable">السعر</th>
+            <th class="sortable">السائق</th>
+            <th class="sortable">المدينة</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Accounting -->
+    <div id="acc" class="card" style="margin-top:12px">
+      <div class="hd">حركة الحسابات</div>
+      <div class="bd">
+        <div class="tbl-tools">
+          <input class="tool-search" type="text" placeholder="بحث سريع"/>
+          <button class="btn tool-export">تصدير CSV</button>
+        </div>
+        <table>
+          <thead><tr>
+            <th class="sortable">التاريخ</th>
+            <th class="sortable">النوع</th>
+            <th class="sortable">المبلغ</th>
+            <th class="sortable">الملاحظة</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="assets/app.js"></script>
+<script>
+  // Initialize map
+  const map = L.map('map').setView([29.3759, 47.9774], 11);
+  L.tileLayer('https://tile.openstreetmap.org/{{z}}/{{x}}/{{y}}.png', {{ maxZoom: 19 }}).addTo(map);
+  L.marker([29.37, 47.97]).addTo(map);
+  L.marker([29.33, 48.00]).addTo(map);
+  // tables
+  const data = load('at_data');
+  // Orders
+  const ordersRoot = document.querySelector('#orders');
+  AT.bindTableTools(ordersRoot, data.orders, ['id','company','client','status','price','driver','city'], 'orders');
+  // Accounting
+  const accRoot = document.querySelector('#acc');
+  AT.bindTableTools(accRoot, data.accounting, ['date','type','amount','note'], 'accounting');
+</script>
+</body></html>
